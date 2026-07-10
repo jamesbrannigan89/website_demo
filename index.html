@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bean & Bloom Coffee</title>
+  <meta name="description" content="A simple coffee shop website with Genesys web deployment support for a knowledge portal." />
+
+  <!-- Genesys Web Deployment: Knowledge Portal / Messenger Support -->
+
+<script type="text/javascript" charset="utf-8">
+  (function (g, e, n, es, ys) {
+    g['_genesysJs'] = e;
+    g[e] = g[e] || function () {
+      (g[e].q = g[e].q || []).push(arguments)
+    };
+    g[e].t = 1 * new Date();
+    g[e].c = es;
+    ys = document.createElement('script'); ys.async = 1; ys.src = n; ys.charset = 'utf-8'; document.head.appendChild(ys);
+  })(window, 'Genesys', 'https://apps.mypurecloud.ie/genesys-bootstrap/genesys.min.js', {
+    environment: 'prod-euw1',
+    deploymentId: '574b7cc9-9932-46a2-ba00-9744caf4180d'
+  });
+</script>
+
+  <style>
+    :root {
+      --espresso: #3b2416;
+      --coffee: #6f4e37;
+      --latte: #d9b99b;
+      --cream: #fff8ef;
+      --foam: #f7eadb;
+      --leaf: #5d7a52;
+      --ink: #241610;
+      --shadow: 0 18px 45px rgba(59, 36, 22, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 8%;
+      background: rgba(255, 248, 239, 0.92);
+      border-bottom: 1px solid rgba(111, 78, 55, 0.15);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--espresso);
+    }
+
+    .logo-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      color: white;
+      background: var(--coffee);
+      border-radius: 50%;
+      box-shadow: 0 8px 18px rgba(111, 78, 55, 0.2);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      font-weight: 700;
+      color: var(--coffee);
+    }
+
+    nav a:hover {
+      color: var(--espresso);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+      gap: 48px;
+      align-items: center;
+      padding: 84px 8% 72px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(217, 185, 155, 0.55), transparent 28%),
+        linear-gradient(135deg, #fff8ef 0%, #f7eadb 100%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 8px 14px;
+      color: var(--espresso);
+      background: white;
+      border: 1px solid rgba(111, 78, 55, 0.15);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 8px 25px rgba(59, 36, 22, 0.08);
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0 0 18px;
+      color: var(--espresso);
+      font-size: clamp(2.4rem, 6vw, 5.25rem);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 0 28px;
+      color: #5a4031;
+      font-size: 1.1rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      color: white;
+      background: var(--espresso);
+      box-shadow: 0 12px 28px rgba(59, 36, 22, 0.22);
+    }
+
+    .button-secondary {
+      color: var(--espresso);
+      background: white;
+      border: 1px solid rgba(111, 78, 55, 0.18);
+    }
+
+    .coffee-card {
+      position: relative;
+      min-height: 420px;
+      padding: 32px;
+      overflow: hidden;
+      color: white;
+      background:
+        linear-gradient(160deg, rgba(59, 36, 22, 0.92), rgba(111, 78, 55, 0.72)),
+        radial-gradient(circle at 70% 35%, #d9b99b 0 12%, transparent 13%);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .coffee-card::before,
+    .coffee-card::after {
+      position: absolute;
+      content: "";
+      border-radius: 50%;
+    }
+
+    .coffee-card::before {
+      right: -80px;
+      bottom: -100px;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 248, 239, 0.14);
+    }
+
+    .coffee-card::after {
+      right: 70px;
+      bottom: 80px;
+      width: 160px;
+      height: 160px;
+      border: 18px solid rgba(255, 248, 239, 0.22);
+    }
+
+    .mug {
+      position: absolute;
+      right: 54px;
+      bottom: 44px;
+      width: 210px;
+      height: 170px;
+      background: var(--foam);
+      border-radius: 0 0 55px 55px;
+      box-shadow: inset 0 20px 0 #c9936a;
+    }
+
+    .mug::before {
+      position: absolute;
+      top: -28px;
+      left: 0;
+      width: 210px;
+      height: 58px;
+      content: "";
+      background: #f4dfc9;
+      border: 14px solid var(--foam);
+      border-radius: 50%;
+    }
+
+    .mug::after {
+      position: absolute;
+      top: 35px;
+      right: -62px;
+      width: 72px;
+      height: 86px;
+      content: "";
+      border: 16px solid var(--foam);
+      border-left: 0;
+      border-radius: 0 45px 45px 0;
+    }
+
+    .steam {
+      position: absolute;
+      top: 105px;
+      right: 140px;
+      display: flex;
+      gap: 18px;
+    }
+
+    .steam span {
+      display: block;
+      width: 10px;
+      height: 80px;
+      border-radius: 999px;
+      background: linear-gradient(transparent, rgba(255, 255, 255, 0.7), transparent);
+      transform: rotate(10deg);
+    }
+
+    .coffee-card h2 {
+      position: relative;
+      z-index: 1;
+      max-width: 310px;
+      margin: 0;
+      font-size: 2.2rem;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    section {
+      padding: 72px 8%;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 10px;
+      color: var(--espresso);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: #664d3e;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .menu-item,
+    .info-card {
+      padding: 24px;
+      background: white;
+      border: 1px solid rgba(111, 78, 55, 0.12);
+      border-radius: 24px;
+      box-shadow: 0 14px 32px rgba(59, 36, 22, 0.08);
+    }
+
+    .menu-item .icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
+      place-items: center;
+      background: var(--foam);
+      border-radius: 16px;
+      font-size: 1.5rem;
+    }
+
+    .menu-item h3,
+    .info-card h3 {
+      margin: 0 0 8px;
+      color: var(--espresso);
+      font-size: 1.25rem;
+    }
+
+    .menu-item p,
+    .info-card p {
+      margin: 0 0 18px;
+      color: #6b5548;
+    }
+
+    .price {
+      color: var(--leaf);
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: stretch;
+      background: #f7eadb;
+    }
+
+    .about-image {
+      min-height: 360px;
+      padding: 24px;
+      display: flex;
+      align-items: end;
+      background:
+        linear-gradient(rgba(59, 36, 22, 0.1), rgba(59, 36, 22, 0.25)),
+        repeating-linear-gradient(45deg, #9a6a48 0 16px, #7a4e34 16px 32px);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-badge {
+      padding: 16px 18px;
+      color: var(--espresso);
+      background: rgba(255, 248, 239, 0.95);
+      border-radius: 18px;
+      font-weight: 900;
+    }
+
+    .about-content {
+      padding: 36px;
+      background: white;
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-content h2 {
+      margin: 0 0 16px;
+      color: var(--espresso);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .feature {
+      padding: 16px;
+      background: var(--cream);
+      border-radius: 18px;
+      font-weight: 800;
+    }
+
+    .help {
+      background: var(--espresso);
+      color: white;
+    }
+
+    .help .section-heading h2,
+    .help .section-heading p {
+      color: white;
+    }
+
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .help .info-card {
+      background: rgba(255, 248, 239, 0.1);
+      border-color: rgba(255, 248, 239, 0.2);
+      box-shadow: none;
+    }
+
+    .help .info-card h3,
+    .help .info-card p {
+      color: white;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-item {
+      padding: 18px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(59, 36, 22, 0.07);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+      padding: 26px;
+      background: white;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    label {
+      font-weight: 800;
+      color: var(--espresso);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 13px 14px;
+      color: var(--ink);
+      background: var(--cream);
+      border: 1px solid rgba(111, 78, 55, 0.2);
+      border-radius: 14px;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .site-footer {
+      padding: 28px 8%;
+      color: #ead9c9;
+      background: #241610;
+      text-align: center;
+    }
+
+    .site-footer strong {
+      color: white;
+    }
+
+    @media (max-width: 900px) {
+      .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 12px 18px;
+      }
+
+      .hero,
+      .about,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-grid,
+      .help-grid,
+      .features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .hero,
+      section {
+        padding-left: 6%;
+        padding-right: 6%;
+      }
+
+      .menu-grid,
+      .help-grid,
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .coffee-card {
+        min-height: 340px;
+      }
+
+      .mug {
+        right: 34px;
+        transform: scale(0.78);
+        transform-origin: bottom right;
+      }
+
+      .steam {
+        right: 98px;
+        transform: scale(0.8);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="Bean and Bloom Coffee home">
+      <span class="logo-mark">B</span>
+      <span>Bean & Bloom</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#help">Help Portal</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="help" id="help">
+      <div class="section-heading">
+        <h2>Need help?</h2>
+        <p>Search our help articles below.</p>
+      </div>
+
+      <div id="genesys-support-center"></div>
+    </section>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">Freshly roasted. Locally loved.</span>
+        <h1 id="hero-title">Coffee that makes every morning feel warmer.</h1>
+        <p>
+          Welcome to Bean & Bloom, your neighborhood spot for rich espresso, smooth cold brew,
+          fresh pastries, and friendly support through our online knowledge portal.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="#menu">View Menu</a>
+          <button class="button button-secondary" type="button" id="openKnowledgePortal">
+            Open Help Portal
+          </button>
+        </div>
+      </div>
+
+      <div class="coffee-card" aria-label="Illustration of a warm coffee mug">
+        <h2>Small-batch beans. Big café comfort.</h2>
+        <div class="steam" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="mug" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="menu" aria-labelledby="menu-title">
+      <div class="section-heading">
+        <h2 id="menu-title">Our favorites</h2>
+        <p>Simple café classics made with carefully sourced beans and a little extra care.</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-item">
+          <span class="icon" aria-hidden="true">☕</span>
+          <h3>House Espresso</h3>
+          <p>Bold, balanced, and finished with a velvety crema.</p>
+          <span class="price">€3.20</span>
+        </article>
+
+        <article class="menu-item">
+          <span class="icon" aria-hidden="true">🥛</span>
+          <h3>Oat Latte</h3>
+          <p>Smooth espresso with steamed oat milk and a soft foam top.</p>
+          <span class="price">€4.40</span>
+        </article>
+
+        <article class="menu-item">
+          <span class="icon" aria-hidden="true">🧊</span>
+          <h3>Cold Brew</h3>
+          <p>Slow-steeped for a naturally sweet, refreshing finish.</p>
+          <span class="price">€4.80</span>
+        </article>
+
+        <article class="menu-item">
+          <span class="icon" aria-hidden="true">🥐</span>
+          <h3>Butter Croissant</h3>
+          <p>Flaky, golden, and baked fresh every morning.</p>
+          <span class="price">€3.50</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-image">
+        <span class="about-badge">Roasted weekly · Served daily</span>
+      </div>
+      <div class="about-content">
+        <h2 id="about-title">A relaxed coffee stop with roots in the community.</h2>
+        <p>
+          We serve dependable coffee without overcomplicating things. Our team focuses on fresh beans,
+          thoughtful brewing, friendly service, and quick answers whenever guests need help.
+        </p>
+        <div class="features">
+          <div class="feature">Ethically sourced beans</div>
+          <div class="feature">Plant-based milks</div>
+          <div class="feature">Online support portal</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="help" id="help" aria-labelledby="help-title">
+      <div class="section-heading">
+        <h2 id="help-title">Need help?</h2>
+        <p>
+          Use the Genesys-powered knowledge portal to find answers about orders, loyalty rewards,
+          allergens, delivery, refunds, and store information.
+        </p>
+      </div>
+
+      <div class="help-grid">
+        <article class="info-card">
+          <h3>Order questions</h3>
+          <p>Find details about pickup, delivery, changes, and cancellations.</p>
+        </article>
+        <article class="info-card">
+          <h3>Menu information</h3>
+          <p>Check ingredients, allergens, drink sizes, and customization options.</p>
+        </article>
+        <article class="info-card">
+          <h3>Rewards support</h3>
+          <p>Get help with points, offers, account access, and missing rewards.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div>
+        <div class="section-heading">
+          <h2 id="contact-title">Visit us</h2>
+          <p>Drop by for a cup, send us a note, or open the knowledge portal for quick help.</p>
+        </div>
+        <div class="contact-list">
+          <div class="contact-item"><strong>Address:</strong> 12 Market Lane, Dublin</div>
+          <div class="contact-item"><strong>Hours:</strong> Mon-Fri 7:00-18:00, Sat-Sun 8:00-16:00</div>
+          <div class="contact-item"><strong>Email:</strong> hello@beanandbloom.example</div>
+        </div>
+      </div>
+
+      <form onsubmit="event.preventDefault(); alert('Thanks for your message!');">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="How can we help?" required></textarea>
+        </div>
+        <button class="button button-primary" type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Bean & Bloom Coffee</strong> · Built with Genesys web deployment support.</p>
+  </footer>
+
+  <script>
+    document.getElementById('openKnowledgePortal').addEventListener('click', function () {
+      if (window.Genesys) {
+        window.Genesys('command', 'Messenger.open');
+      } else {
+        alert('The help portal is still loading. Please try again in a moment.');
+      }
+    });
+  </script>
+</body>
+</html>
