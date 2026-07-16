@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviva Insurance Demo | Contact Me</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Go to home page">
+        <div class="brand-icon">A</div>
+        <div>
+          <div class="brand-title">Aviva Insurance</div>
+          <div class="brand-subtitle">Simple cover, clearer choices</div>
+        </div>
+      </a>
+
+      <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation">☰</button>
+
+      <nav class="site-nav" id="siteNav">
+        <a href="index.html">Home</a>
+        <a href="insurance.html">Insurance Selection</a>
+        <a class="active" href="contact.html">Contact Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section-shell contact-layout">
+    <section class="contact-intro">
+      <div class="eyebrow">Contact Me</div>
+      <h1>Get in touch about insurance support</h1>
+      <p>
+        Use this page for enquiries, callback requests, or general support contact information.
+      </p>
+
+      <div class="contact-details">
+        <div>
+          <span>Email</span>
+          <strong>support@example.com</strong>
+        </div>
+        <div>
+          <span>Phone</span>
+          <strong>+353 1 234 5678</strong>
+        </div>
+        <div>
+          <span>Hours</span>
+          <strong>Mon-Fri, 9:00-17:30</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-form-card">
+      <h2>Send a message</h2>
+      <form>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your name" />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" placeholder="How can we help?"></textarea>
+
+        <button type="button" class="button primary">Submit enquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Aviva Insurance demo site for GitHub Pages.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
