@@ -5,53 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aviva Insurance Demo | Insurance Selection</title>
   <link rel="stylesheet" href="styles.css" />
-
- <script type="text/javascript" charset="utf-8">
-
-  // Initialise Genesys Web Messaging
-  (function (g, e, n, es, ys) {
-    g['_genesysJs'] = e;
-    g[e] = g[e] || function () {
-      (g[e].q = g[e].q || []).push(arguments)
-    };
-    g[e].t = 1 * new Date();
-    g[e].c = es;
-    ys = document.createElement('script');
-    ys.async = 1;
-    ys.src = n;
-    ys.charset = 'utf-8';
-    document.head.appendChild(ys);
-  })(window, 'Genesys', 
-    'https://apps.mypurecloud.ie/genesys-bootstrap/genesys.min.js', {
+  <script type="text/javascript" charset="utf-8">
+    (function (g, e, n, es, ys) {
+      g['_genesysJs'] = e;
+      g[e] = g[e] || function () {
+        (g[e].q = g[e].q || []).push(arguments);
+      };
+      g[e].t = 1 * new Date();
+      g[e].c = es;
+      ys = document.createElement('script');
+      ys.async = 1;
+      ys.src = n;
+      ys.charset = 'utf-8';
+      document.head.appendChild(ys);
+    })(window, 'Genesys', 'https://apps.mypurecloud.ie/genesys-bootstrap/genesys.min.js', {
       environment: 'prod-euw1',
       deploymentId: '574b7cc9-9932-46a2-ba00-9744caf4180d'
-  });
-
-  // Wait for Journey plugin to initialise
-  Genesys("subscribe", "Journey.ready", function () {
-
-    console.log("Genesys Journey is ready");
-
-    // Record custom journey event
-    Genesys("command", "Journey.record", {
-      eventName: "product_added",
-      customAttributes: {
-        price: 15.99,
-        code: "CDE-123",
-        name: "Product",
-        hasBatteries: false
-      },
-      traitsMapper: [],
-      externalId: "00Q123abc123abc"
-    }, function () {
-      console.log("Journey event successfully recorded");
-    }, function (error) {
-      console.error("Journey event failed", error);
     });
 
-  });
-
-</script>
+    // Subscribe early, before the asynchronous plugin can become ready.
+    let journeyReady = false;
+    Genesys('subscribe', 'Journey.ready', function () {
+      journeyReady = true;
+      console.log('Genesys Journey is ready');
+      document.dispatchEvent(new Event('demoJourneyReady'));
+    });
+  </script>
+  <style>
+    #addToCart { background: #ffde00; color: #004563; border: 0; border-radius: 6px; padding: 12px 18px; font: inherit; font-weight: 700; cursor: pointer; margin: 8px 0; display: block; }
+    #addToCart:disabled { opacity: .55; cursor: not-allowed; }
+    #journeyStatus { font-size: .85rem; margin: 8px 0; overflow-wrap: anywhere; }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -63,9 +47,7 @@
           <div class="brand-subtitle">Simple cover, clearer choices</div>
         </div>
       </a>
-
-      <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation">☰</button>
-
+      <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Open navigation">&#9776;</button>
       <nav class="site-nav" id="siteNav">
         <a href="index.html">Home</a>
         <a class="active" href="insurance.html">Insurance Selection</a>
@@ -73,65 +55,90 @@
       </nav>
     </div>
   </header>
-
   <main class="section-shell page-layout">
     <section class="page-intro">
       <div class="eyebrow">Insurance Selection</div>
       <h1>Choose the right cover for your needs</h1>
-      <p>
-        Compare insurance options and use the Genesys Web Messaging deployment on this page for customer support demos.
-      </p>
-      <div class="notice-box">
-        Genesys Web Messaging is loaded on this page only.
-      </div>
+      <p>Compare insurance options and use the Genesys Web Messaging deployment on this page for customer support demos.</p>
+      <div class="notice-box">Genesys Web Messaging is loaded on this page only.</div>
     </section>
-
     <section class="insurance-grid">
       <article class="selection-card">
-        <div class="info-icon">🚗</div>
+        <div class="info-icon">&#128663;</div>
         <h2>Car insurance</h2>
         <p>Comprehensive, third party, and optional extras for everyday drivers.</p>
-        <a href="contact.html">Select car cover →</a>
+        <button type="button" id="addToCart" disabled>Add to Cart</button>
+        <p id="journeyStatus" role="status" aria-live="polite">Waiting for Genesys Journey to initialise...</p>
+        <a href="contact.html">Select car cover &rarr;</a>
       </article>
-
       <article class="selection-card">
-        <div class="info-icon">🏠</div>
+        <div class="info-icon">&#127968;</div>
         <h2>Home insurance</h2>
         <p>Buildings and contents protection with helpful add-ons.</p>
-        <a href="contact.html">Select home cover →</a>
+        <a href="contact.html">Select home cover &rarr;</a>
       </article>
-
       <article class="selection-card">
-        <div class="info-icon">🤝</div>
+        <div class="info-icon">&#129309;</div>
         <h2>Life insurance</h2>
         <p>Protection designed to support the people who matter most.</p>
-        <a href="contact.html">Select life cover →</a>
+        <a href="contact.html">Select life cover &rarr;</a>
       </article>
-
       <article class="selection-card">
-        <div class="info-icon">📄</div>
+        <div class="info-icon">&#128196;</div>
         <h2>Policy documents</h2>
         <p>Access documents, renewals, policy details, and claims information.</p>
-        <a href="contact.html">View documents →</a>
+        <a href="contact.html">View documents &rarr;</a>
       </article>
     </section>
-
     <aside class="support-panel">
       <h2>Live support demo</h2>
-      <p>
-        The Genesys snippet is included in the head of this page using your deployment ID.
-      </p>
+      <p>The Genesys snippet is included in the head of this page using your deployment ID.</p>
       <div class="deployment-box">
         <span>Deployment ID</span>
         <strong>574b7cc9-9932-46a2-ba00-9744caf4180d</strong>
       </div>
     </aside>
   </main>
-
   <footer class="site-footer">
     <p>Aviva Insurance demo site for GitHub Pages.</p>
   </footer>
-
   <script src="script.js"></script>
+  <script>
+    (function () {
+      const button = document.getElementById('addToCart');
+      const status = document.getElementById('journeyStatus');
+      function enableButton() {
+        button.disabled = false;
+        status.textContent = 'Journey ready. Click Add to Cart to record an event.';
+      }
+      document.addEventListener('demoJourneyReady', enableButton);
+      if (journeyReady) enableButton();
+
+      button.addEventListener('click', function () {
+        if (!journeyReady) return;
+        button.disabled = true;
+        status.textContent = 'Recording product_added event...';
+        Genesys('command', 'Journey.record', {
+          eventName: 'product_added',
+          customAttributes: {
+            price: 15.99,
+            code: 'CDE-123',
+            name: 'Product',
+            hasBatteries: false
+          },
+          traitsMapper: [],
+          externalId: '00Q123abc123abc'
+        }, function () {
+          console.log('Product added event recorded');
+          status.textContent = 'product_added event recorded successfully.';
+          button.disabled = false;
+        }, function (error) {
+          console.error('Event failed', error);
+          status.textContent = 'Event failed. Check the browser console for details.';
+          button.disabled = false;
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
