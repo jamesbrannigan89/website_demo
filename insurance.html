@@ -32,8 +32,8 @@
     });
   </script>
   <style>
-    #addToCart { background: #ffde00; color: #004563; border: 0; border-radius: 6px; padding: 12px 18px; font: inherit; font-weight: 700; cursor: pointer; margin: 8px 0; display: block; }
-    #addToCart:disabled { opacity: .55; cursor: not-allowed; }
+    #addToCart, #testJourney { background: #ffde00; color: #004563; border: 0; border-radius: 6px; padding: 12px 18px; font: inherit; font-weight: 700; cursor: pointer; margin: 8px 0; display: block; }
+    #addToCart:disabled, #testJourney:disabled { opacity: .55; cursor: not-allowed; }
     #journeyStatus { font-size: .85rem; margin: 8px 0; overflow-wrap: anywhere; }
   </style>
 </head>
@@ -68,6 +68,7 @@
         <h2>Car insurance</h2>
         <p>Comprehensive, third party, and optional extras for everyday drivers.</p>
         <button type="button" id="addToCart" disabled>Add to Cart</button>
+        <button type="button" id="testJourney" disabled>Send Test Event</button>
         <p id="journeyStatus" role="status" aria-live="polite">Waiting for Genesys Journey to initialise...</p>
         <a href="contact.html">Select car cover &rarr;</a>
       </article>
@@ -106,38 +107,57 @@
   <script>
     (function () {
       const button = document.getElementById('addToCart');
+      const test = document.getElementById('testJourney');
       const status = document.getElementById('journeyStatus');
       function enableButton() {
         button.disabled = false;
-        status.textContent = 'Journey ready. Click Add to Cart to record an event.';
+        test.disabled = false;
+        status.textContent = 'Journey ready. Choose an event to send.';
       }
       document.addEventListener('demoJourneyReady', enableButton);
       if (journeyReady) enableButton();
-
+      function sendEvent(payload) {
+        console.log('[Journey] Button clicked:', payload.eventName);
+        if (!journeyReady) {
+          console.error('[Journey] Plugin not ready');
+          return;
+        }
+        console.log('[Journey] Sending Journey.record:', payload);
+        status.textContent = 'Sending ' + payload.eventName + '...';
+        button.disabled = test.disabled = true;
+        let settled = false;
+        const timer = setTimeout(function () {
+          if (settled) return;
+          console.warn('[Journey] No callback received within 10 seconds:', payload.eventName);
+          status.textContent = 'No callback received. Check Network and Console. Delivery is unknown.';
+          button.disabled = test.disabled = false;
+        }, 10000);
+        function finish(ok, response) {
+          settled = true;
+          clearTimeout(timer);
+          if (ok) console.log('[Journey] SUCCESS:', payload.eventName, response);
+          else console.error('[Journey] FAILED:', payload.eventName, response);
+          status.textContent = ok ? payload.eventName + ' success callback received.' : payload.eventName + ' failed. Check console.';
+          button.disabled = test.disabled = false;
+        }
+        try {
+          Genesys('command', 'Journey.record', payload,
+            function (response) { finish(true, response); },
+            function (error) { finish(false, error); });
+        } catch (error) { finish(false, error); }
+      }
       button.addEventListener('click', function () {
-        if (!journeyReady) return;
-        button.disabled = true;
-        status.textContent = 'Recording product_added event...';
-        Genesys('command', 'Journey.record', {
+        sendEvent({
           eventName: 'product_added',
-          customAttributes: {
-            price: 15.99,
-            code: 'CDE-123',
-            name: 'Product',
-            hasBatteries: false
-          },
+          customAttributes: { price: 15.99, code: 'CDE-123', name: 'Product', hasBatteries: false },
           traitsMapper: [],
           externalId: '00Q123abc123abc'
-        }, function () {
-          console.log('Product added event recorded');
-          status.textContent = 'product_added event recorded successfully.';
-          button.disabled = false;
-        }, function (error) {
-          console.error('Event failed', error);
-          status.textContent = 'Event failed. Check the browser console for details.';
-          button.disabled = false;
         });
       });
+      test.addEventListener('click', function () {
+        sendEvent({ eventName: 'test_event' });
+      });
+      console.log('[Journey] Demo button listeners attached');
     })();
   </script>
 </body>
